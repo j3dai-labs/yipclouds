@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Yip Thy-Diep Ta - Founder & CEO · J3D.AI</title>
+<meta name="description" content="Yip Thy-Diep Ta - Founder & CEO of J3D.AI Labs. Co-Founder House of Collaboration. Anchor of Estonian Leap (PPP). Ex-McKinsey, Allianz. INSEAD MBA. TEDx MIT speaker, Guinness World Record holder." />
+<meta name="theme-color" content="#2A2947" />
+<meta property="og:title" content="Yip Thy-Diep Ta - Founder & CEO · J3D.AI" />
+<meta property="og:description" content="Making peace more profitable than war - strategic counsel, sovereign capital, and high-level convening across Europe and Asia." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://drive.google.com/thumbnail?id=1munp__LEijshABzNdOmEOYant4VmilIY&sz=w1200" />
+<meta property="og:url" content="https://yipclouds.com" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- Favicon (inline SVG, brand colours) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232A2947'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='68' font-style='italic' fill='%23997CB7' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232A2947'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='68' font-style='italic' fill='%23997CB7' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --indigo:#2A2947;
+  --indigo-2:#1c1b34;
+  --lavender:#997CB7;
+  --ice:#C6F0FF;
+  --paper:#FAF8F4;
+  --paper-2:#F2EEE6;
+  --ink:#1A1930;
+  --rule:rgba(26,25,48,.14);
+  --rule-2:rgba(26,25,48,.08);
+  --muted:rgba(26,25,48,.62);
+  --serif:'Cormorant Garamond', 'Times New Roman', serif;
+  --rounded:'Nunito', system-ui, sans-serif;
+  --mono:'Roboto Mono', ui-monospace, monospace;
+  --body:'Roboto', system-ui, -apple-system, sans-serif;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;scroll-behavior:smooth;overflow-x:hidden}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-weight:300;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease}
+a:hover{border-color:var(--ink)}
+
+/* ─── STICKY HEADER ─── */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,248,244,.95);
+  backdrop-filter:saturate(140%) blur(16px);
+  -webkit-backdrop-filter:saturate(140%) blur(16px);
+  border-bottom:1px solid var(--rule);
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;
+  padding:18px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:32px;
+}
+.brand{
+  font-family:var(--serif);font-size:20px;letter-spacing:.01em;font-weight:500;
+  flex-shrink:0;border:none;
+}
+.brand em{font-style:italic;font-weight:500;color:var(--lavender)}
+.brand:hover{border:none;color:var(--lavender)}
+
+.nav-links{
+  display:flex;gap:26px;align-items:center;flex-wrap:nowrap;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  font-family:var(--rounded);font-size:14px;font-weight:600;
+  letter-spacing:.02em;color:var(--ink);
+  border:none;display:inline-flex;align-items:baseline;gap:6px;
+  white-space:nowrap;flex-shrink:0;padding:4px 0;
+  position:relative;
+}
+.nav-links a .num{
+  color:var(--lavender);font-family:var(--mono);font-size:10px;
+  font-weight:500;letter-spacing:.06em;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;
+  height:1px;background:var(--ink);
+  transform:scaleX(0);transform-origin:left;transition:transform .2s ease;
+}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-links a.cta{
+  color:var(--paper);background:var(--indigo);
+  padding:9px 16px;border-radius:2px;
+}
+.nav-links a.cta::after{display:none}
+.nav-links a.cta:hover{background:var(--indigo-2)}
+
+@media (max-width:960px){
+  .nav-inner{flex-direction:column;align-items:flex-start;padding:14px 22px;gap:12px}
+  .nav-links{width:100%;gap:18px;padding-bottom:4px}
+  .nav-links a{font-size:13px}
+}
+
+/* ─── SECTION SHELL ─── */
+section{padding:96px 28px;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:none}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.label::before{content:"";width:18px;height:1px;background:var(--lavender)}
+.section-h{font-family:var(--serif);font-size:clamp(32px,4.4vw,52px);line-height:1.06;font-weight:400;letter-spacing:-.01em;margin:0 0 36px;max-width:24ch}
+.section-h em{font-style:italic;color:var(--indigo);font-weight:500}
+.intro-line{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--muted);margin:-16px 0 36px;max-width:54ch}
+
+@media (max-width:600px){section{padding:64px 22px}}
+
+/* ─── HERO ─── */
+.hero{padding:96px 28px 80px;border-top:none;background:var(--paper)}
+.hero-grid{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center}
+.hero-kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:28px;line-height:1.7}
+h1.name{font-family:var(--serif);font-size:clamp(52px,9vw,118px);line-height:.94;font-weight:400;letter-spacing:-.025em;margin:0 0 28px}
+h1.name em{font-style:italic;color:var(--lavender);font-weight:400}
+.lede{font-family:var(--serif);font-size:clamp(19px,2.1vw,26px);line-height:1.4;font-weight:400;color:var(--ink);max-width:48ch;margin:0 0 32px}
+.lede em{font-style:italic;color:var(--indigo);font-weight:500}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;font-family:var(--rounded);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);border-radius:2px;transition:all .2s ease;text-align:center}
+.btn.primary{background:var(--indigo);color:var(--paper);border-color:var(--indigo)}
+.btn.primary:hover{background:var(--indigo-2);border-color:var(--indigo-2)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+.hero-portrait{justify-self:end;width:100%;max-width:400px}
+.hero-portrait img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  border-radius:4px;background:var(--paper-2);
+  box-shadow:0 28px 56px -20px rgba(42,41,71,.28),0 0 0 1px var(--rule);
+}
+
+@media (max-width:860px){
+  .hero{padding:48px 22px 56px}
+  .hero-grid{grid-template-columns:1fr;gap:32px;align-items:start}
+  .hero-portrait{order:-1;max-width:240px;justify-self:start}
+  .cta-row .btn{flex:1;min-width:0}
+}
+@media (max-width:480px){
+  .cta-row{flex-direction:column;gap:10px}
+  .cta-row .btn{width:100%}
+}
+
+/* ─── ABOUT ─── */
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:64px;align-items:start}
+.about-prose p{font-family:var(--serif);font-size:21px;line-height:1.55;font-weight:400;margin:0 0 22px}
+.about-prose p em{font-style:italic;color:var(--indigo);font-weight:500}
+.disciplines{display:flex;flex-wrap:wrap;gap:6px;margin-top:32px}
+.disciplines span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink);padding:6px 12px;border:1px solid var(--rule);border-radius:2px;background:var(--paper-2)}
+.about-meta{border-left:1px solid var(--rule);padding-left:32px}
+.about-meta dt{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:24px 0 8px}
+.about-meta dt:first-child{margin-top:0}
+.about-meta dd{margin:0;font-family:var(--body);font-size:15px;line-height:1.7;color:var(--ink)}
+.about-meta dd em{font-family:var(--serif);font-style:italic;color:var(--lavender);font-size:16px}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr;gap:36px}.about-meta{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:24px}}
+
+/* ─── WORK ─── */
+.now-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);border-radius:3px;background:var(--paper-2);overflow:hidden}
+.now-card{padding:32px 30px 36px;border-right:1px solid var(--rule);background:var(--paper-2);display:flex;flex-direction:column;min-height:100%}
+.now-card:last-child{border-right:none}
+.now-roman{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--lavender);margin-bottom:12px}
+.now-card h3{font-family:var(--serif);font-size:30px;line-height:1.1;font-weight:500;margin:0 0 8px}
+.now-card h3 em{font-style:italic;color:var(--indigo)}
+.now-tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.now-card p{font-size:14.5px;line-height:1.65;color:var(--ink);margin:0 0 22px}
+.now-data{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:auto;padding-top:20px;border-top:1px dashed var(--rule)}
+.now-data .n{font-family:var(--serif);font-size:30px;line-height:1;font-weight:500;color:var(--indigo);letter-spacing:-.01em}
+.now-data .n em{font-style:italic;color:var(--lavender)}
+.now-data .l{margin-top:5px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+@media (max-width:860px){.now-grid{grid-template-columns:1fr}.now-card{border-right:none;border-bottom:1px solid var(--rule)}.now-card:last-child{border-bottom:none}}
+
+/* ─── BACKGROUND ─── */
+.bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.bg-block h4{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.bg-list{list-style:none;margin:0;padding:0}
+.bg-list li{padding:18px 0;border-bottom:1px solid var(--rule-2);display:flex;justify-content:space-between;gap:24px;align-items:baseline}
+.bg-list li:last-child{border-bottom:none}
+.bg-role{font-family:var(--serif);font-size:21px;font-weight:500;color:var(--ink);line-height:1.3}
+.bg-role em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--muted);font-size:15px;display:block;margin-top:4px}
+.bg-org{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--lavender);text-align:right;flex-shrink:0;line-height:1.4}
+@media (max-width:860px){.bg-grid{grid-template-columns:1fr;gap:36px}}
+@media (max-width:600px){.bg-list li{flex-direction:column;align-items:flex-start;gap:6px}.bg-org{text-align:left}}
+
+.bg-sub{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:64px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+
+/* ─── AS SEEN IN STRIP ─── */
+.as-seen-in{padding:48px 28px;border-top:1px solid var(--rule);background:var(--paper-2)}
+.as-seen-wrap{display:flex;align-items:center;gap:32px;flex-wrap:nowrap}
+.as-seen-label{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);flex-shrink:0;white-space:nowrap;
+  padding-right:24px;border-right:1px solid var(--rule);
+}
+.as-seen-in .name-slider{flex:1;min-width:0;border:none;background:transparent;padding:0}
+@media (max-width:600px){
+  .as-seen-in{padding:32px 0}
+  .as-seen-wrap{flex-direction:column;align-items:flex-start;gap:14px}
+  .as-seen-label{padding:0 22px;border:none}
+}
+
+/* ─── NAME SLIDER (partners / press) ─── */
+.name-slider{
+  position:relative;width:100%;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  background:var(--paper);
+  padding:28px 0;
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+.name-track{
+  display:flex;align-items:center;
+  width:max-content;
+  animation:nameScroll 50s linear infinite;
+}
+.name-slider:hover .name-track{animation-play-state:paused}
+.name-item{
+  flex-shrink:0;
+  font-family:var(--serif);font-size:22px;font-weight:500;
+  color:var(--ink);letter-spacing:-.005em;
+  padding:0 28px;
+  border-right:1px solid var(--rule);
+  line-height:1;white-space:nowrap;
+  border-bottom:none;
+}
+a.name-item:hover{color:var(--lavender);border-color:var(--rule)}
+@keyframes nameScroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.name-slider.press .name-item{font-size:20px}
+@media (max-width:600px){
+  .name-track{animation-duration:38s}
+  .name-item{font-size:18px;padding:0 20px}
+  .name-slider.press .name-item{font-size:17px}
+}
+
+.stages-row{display:flex;flex-wrap:wrap;gap:6px}
+.stages-row span{font-family:var(--rounded);font-size:13px;font-weight:500;padding:8px 14px;border:1px solid var(--rule);background:var(--paper-2);color:var(--ink)}
+
+/* ─── WRITINGS ─── */
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.work{background:var(--paper);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:28px 26px;display:flex;flex-direction:column}
+.work:nth-child(3n){border-right:none}
+.work:nth-last-child(-n+3){border-bottom:none}
+.work-tag{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;gap:8px}
+.work-tag .lab{color:var(--lavender)}
+.work h4{font-family:var(--serif);font-size:21px;line-height:1.25;font-weight:500;margin:0 0 12px}
+.work h4 em{font-style:italic;color:var(--indigo)}
+.work p{font-size:14px;line-height:1.6;margin:0 0 18px;color:var(--ink)}
+.work .wcta{margin-top:auto;font-family:var(--rounded);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink);align-self:flex-start;padding-bottom:3px}
+@media (max-width:960px){
+  .works-grid{grid-template-columns:repeat(2,1fr)}
+  .work:nth-child(3n){border-right:1px solid var(--rule)}
+  .work:nth-child(2n){border-right:none}
+  .work:nth-last-child(-n+3){border-bottom:1px solid var(--rule)}
+  .work:nth-last-child(-n+2){border-bottom:none}
+}
+@media (max-width:600px){
+  .works-grid{grid-template-columns:1fr}
+  .work{border-right:none}
+  .work:nth-child(2n){border-right:none}
+  .work:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}
+  .work:last-child{border-bottom:none}
+}
+
+/* ─── MEDIA ─── */
+.media-h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.media-h2.spaced{margin-top:64px}
+
+.reach-block{background:var(--indigo);color:var(--paper);padding:44px 40px;border-radius:4px;margin-top:8px}
+.reach-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(250,248,244,.18);border-bottom:1px solid rgba(250,248,244,.18);margin-bottom:36px}
+.rstat{padding:28px 22px;border-right:1px solid rgba(250,248,244,.12)}
+.rstat:last-child{border-right:none}
+.rstat .n{font-family:var(--serif);font-size:clamp(34px,4.6vw,56px);line-height:1;font-weight:400;letter-spacing:-.02em;color:var(--paper)}
+.rstat .n em{font-style:italic;color:var(--ice)}
+.rstat .l{margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);opacity:.75}
+@media (max-width:860px){.reach-stats{grid-template-columns:1fr 1fr}.rstat:nth-child(2){border-right:none}.rstat:nth-child(1),.rstat:nth-child(2){border-bottom:1px solid rgba(250,248,244,.12)}}
+@media (max-width:600px){.reach-block{padding:32px 24px}}
+
+.featured{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat{border:1px solid rgba(250,248,244,.18);background:rgba(250,248,244,.04);padding:20px 22px;border-radius:3px;display:flex;flex-direction:column}
+.feat-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ice);opacity:.7;margin-bottom:12px;display:flex;justify-content:space-between}
+.feat h5{font-family:var(--serif);font-size:19px;font-weight:500;margin:0 0 14px;color:var(--paper);line-height:1.25}
+.feat h5 em{font-style:italic;color:var(--ice)}
+.feat-link{font-family:var(--rounded);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);border-bottom:1px solid var(--ice);padding-bottom:3px;align-self:flex-start;margin-top:auto}
+.feat-link:hover{border-bottom-color:var(--paper)}
+@media (max-width:860px){.featured{grid-template-columns:1fr;gap:10px}}
+
+.cov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cov{background:var(--paper-2);border:1px solid var(--rule);border-radius:3px;padding:24px 22px;display:flex;flex-direction:column}
+.cov-pub{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--indigo);margin-bottom:6px}
+.cov-meta{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.cov h4{font-family:var(--serif);font-size:18px;line-height:1.3;font-weight:500;margin:0 0 16px;flex:1}
+.cov h4 em{font-style:italic;color:var(--indigo)}
+.cov .ccta{font-family:var(--rounded);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--ink);align-self:flex-start;padding-bottom:3px}
+@media (max-width:860px){.cov-grid{grid-template-columns:1fr;gap:12px}}
+
+/* ─── AWARDS ─── */
+.aw-list{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.aw{padding:24px 26px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--paper);display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.aw:nth-child(2n){border-right:none}
+.aw:nth-last-child(-n+2){border-bottom:none}
+.aw-l{font-family:var(--serif);font-size:21px;line-height:1.25;font-weight:500;color:var(--ink);flex:1}
+.aw-l em{font-style:italic;color:var(--indigo)}
+.aw-l small{display:block;font-family:var(--body);font-size:14px;color:var(--muted);margin-top:6px;font-weight:300}
+.aw-r{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--lavender);text-align:right;flex-shrink:0}
+@media (max-width:860px){.aw-list{grid-template-columns:1fr}.aw{border-right:none}.aw:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}.aw:last-child{border-bottom:none}}
+
+/* ─── CONTACT ─── */
+.contact{background:var(--indigo);color:var(--paper);border-top:none}
+.contact .section-h{color:var(--paper)}
+.contact .section-h em{color:var(--ice)}
+.contact .label{color:var(--ice)}
+.contact .label::before{background:var(--ice)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:48px;margin-top:24px}
+.contact h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ice);opacity:.7;margin:0 0 14px}
+.contact p{font-family:var(--serif);font-size:21px;line-height:1.4;font-weight:400;margin:0 0 16px;color:var(--paper)}
+.contact a{color:var(--paper);border-bottom-color:rgba(250,248,244,.3)}
+.contact a:hover{border-bottom-color:var(--paper)}
+.open-list{list-style:none;padding:0;margin:0}
+.open-list li{padding:11px 0;border-bottom:1px solid rgba(250,248,244,.12);display:flex;align-items:baseline;gap:12px;font-family:var(--serif);font-size:19px;font-weight:500;color:var(--paper)}
+.open-list li:first-child{padding-top:0}
+.open-list li:last-child{border-bottom:none}
+.open-list li::before{content:"→";font-family:var(--serif);font-style:italic;color:var(--ice);font-size:15px}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr;gap:32px}}
+
+footer{background:var(--indigo-2);color:var(--ice);padding:28px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-align:center}
+footer em{font-family:var(--serif);font-style:italic;color:var(--paper);font-size:13px}
+footer a{color:var(--ice);border:none}
+footer a:hover{color:var(--paper)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero-kicker{animation:fadeUp .9s ease both;animation-delay:.05s}
+h1.name{animation:fadeUp 1s ease both;animation-delay:.18s}
+.lede{animation:fadeUp 1s ease both;animation-delay:.34s}
+.cta-row{animation:fadeUp 1s ease both;animation-delay:.46s}
+.hero-portrait{animation:fadeUp 1s ease both;animation-delay:.55s}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
+  .name-track{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- THE HEADER -->
+<nav class="nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Yip Thy-Diep <em>Ta</em></a>
+    <div class="nav-links">
+      <a href="#about"><span class="num">01</span> About</a>
+      <a href="#work"><span class="num">02</span> Work</a>
+      <a href="#background"><span class="num">03</span> Background</a>
+      <a href="#writings"><span class="num">04</span> Writings</a>
+      <a href="#media"><span class="num">05</span> Media</a>
+      <a href="#awards"><span class="num">06</span> Awards</a>
+      <a href="#contact" class="cta">Contact →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-kicker">Founder & CEO · J3D.AI · House of Collaboration · Estonian Leap (PPP) · Ex-McKinsey</div>
+      <h1 class="name">Yip <em>Thy-Diep</em> Ta</h1>
+      <p class="lede">Making <em>peace more profitable than war</em> - through strategic counsel, sovereign capital, and high-level convening across Europe and Asia.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://calendly.com/j3d-ai/hoc">Join House of Collaboration →</a>
+        <a class="btn ghost" href="https://calendly.com/j3d-ai/hoc">Book a Call</a>
+      </div>
+    </div>
+    <div class="hero-portrait">
+      <img src="https://drive.google.com/thumbnail?id=1munp__LEijshABzNdOmEOYant4VmilIY&sz=w1200" alt="Yip Thy-Diep Ta - Founder & CEO, J3D.AI Labs" loading="eager" />
+    </div>
+  </div>
+</section>
+
+<!-- AS SEEN IN -->
+<section class="as-seen-in" aria-label="As seen in">
+  <div class="wrap as-seen-wrap">
+    <div class="as-seen-label">As Seen In</div>
+    <div class="name-slider press" aria-label="Press coverage">
+      <div class="name-track">
+        <a class="name-item" href="https://www.nytimes.com/2026/01/20/business/davos-trump.html">The New York Times</a>
+        <a class="name-item" href="https://www.blick.ch/wirtschaft/wef/geschaefte-in-vertraulichem-rahmen-estland-begruesst-partner-in-tiny-haeusern-id21613289.html">Blick</a>
+        <a class="name-item" href="https://cointelegraph.com/news/the-women-of-crypto-take-over-davos-wef">Cointelegraph</a>
+        <a class="name-item" href="https://www.coindesk.com/tech/2022/02/23/buidling-among-the-chaos-what-devs-discussed-at-ethdenver">CoinDesk</a>
+        <a class="name-item" href="https://vietcetera.com/en/vietnamese-german-crypto-guru-leads-women-empowerment-in-the-blockchain-economy">Vietcetera</a>
+        <a class="name-item" href="https://knowledge.insead.edu/leadership-organisations/battling-covid-19-brain">INSEAD Knowledge</a>
+        <a class="name-item" href="https://www.linkedin.com/posts/ministry-of-foreign-affairs-of-estonia_this-week-in-davos-we-hosted-estonian-leap-activity-7420468961634385920-O3Rb">MFA Estonia</a>
+        <a class="name-item" href="https://www.bitget.com/news/detail/12560603879687">Bitget</a>
+        <a class="name-item" href="https://rallypoint.pr/a-qa-with-thy-diep-yip-ta/">Rallypoint PR</a>
+        <a class="name-item" href="https://transformforvalue.com/tech-for-good-transformation-jedis-with-yip-thy-diep-ta/">Transform for Value</a>
+        <a class="name-item" href="https://womenwithimpact.substack.com/p/women-with-impact-53-yip-thy-diep">Women With Impact</a>
+        <!-- Loop -->
+        <a class="name-item" aria-hidden="true" href="https://www.nytimes.com/2026/01/20/business/davos-trump.html">The New York Times</a>
+        <a class="name-item" aria-hidden="true" href="https://www.blick.ch/wirtschaft/wef/geschaefte-in-vertraulichem-rahmen-estland-begruesst-partner-in-tiny-haeusern-id21613289.html">Blick</a>
+        <a class="name-item" aria-hidden="true" href="https://cointelegraph.com/news/the-women-of-crypto-take-over-davos-wef">Cointelegraph</a>
+        <a class="name-item" aria-hidden="true" href="https://www.coindesk.com/tech/2022/02/23/buidling-among-the-chaos-what-devs-discussed-at-ethdenver">CoinDesk</a>
+        <a class="name-item" aria-hidden="true" href="https://vietcetera.com/en/vietnamese-german-crypto-guru-leads-women-empowerment-in-the-blockchain-economy">Vietcetera</a>
+        <a class="name-item" aria-hidden="true" href="https://knowledge.insead.edu/leadership-organisations/battling-covid-19-brain">INSEAD Knowledge</a>
+        <a class="name-item" aria-hidden="true" href="https://www.linkedin.com/posts/ministry-of-foreign-affairs-of-estonia_this-week-in-davos-we-hosted-estonian-leap-activity-7420468961634385920-O3Rb">MFA Estonia</a>
+        <a class="name-item" aria-hidden="true" href="https://www.bitget.com/news/detail/12560603879687">Bitget</a>
+        <a class="name-item" aria-hidden="true" href="https://rallypoint.pr/a-qa-with-thy-diep-yip-ta/">Rallypoint PR</a>
+        <a class="name-item" aria-hidden="true" href="https://transformforvalue.com/tech-for-good-transformation-jedis-with-yip-thy-diep-ta/">Transform for Value</a>
+        <a class="name-item" aria-hidden="true" href="https://womenwithimpact.substack.com/p/women-with-impact-53-yip-thy-diep">Women With Impact</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 — ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="label">01 - About</div>
+    <h2 class="section-h">Strategic counsel where <em>capital, technology and corridors</em> meet.</h2>
+    <div class="about-grid">
+      <div class="about-prose">
+        <p>Yip is an entrepreneur at the intersection of capital, technology and geography - a former McKinsey consultant, Allianz strategist, and INSEAD MBA now leading a deep-tech advisory and convening practice across Munich, Tallinn, Mumbai and Dubai.</p>
+        <p>Her vision is to <em>make peace more profitable than war</em> - translated into operational terms: large-scale M&A discipline, sovereign capital advisory, and frontier-technology counsel for founders, corporates and governments across Europe-Asia corridors.</p>
+        <div class="disciplines">
+          <span>Strategic M&A</span>
+          <span>Sovereign Capital & Fundraising</span>
+          <span>AI & Collective Intelligence</span>
+          <span>Corridor Strategy · Europe-Asia</span>
+          <span>Web3 & Token Economy</span>
+          <span>Cybernetic Governance</span>
+          <span>Peace Economics</span>
+          <span>Deep-Tech Investment</span>
+        </div>
+      </div>
+      <dl class="about-meta">
+        <dt>Headline credentials</dt>
+        <dd>Guinness World Record holder · <em>Project 195</em></dd>
+        <dd>TEDx MIT Speaker · Boston</dd>
+        <dd>Top 100 Women in Web3</dd>
+        <dd>President · INSEAD Global Leadership Club</dd>
+        <dd>Author · <em>Beautiful Brains</em> & <em>Mindful Poems</em></dd>
+
+        <dt>Corridor focus</dt>
+        <dd>China · Vietnam · India · DACH · New Nordics</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 02 — WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="label">02 - Work</div>
+    <h2 class="section-h">Three flagships, <em>one book of work</em>.</h2>
+    <div class="now-grid">
+      <div class="now-card">
+        <div class="now-roman">i.</div>
+        <h3>J3D.AI <em>Labs</em></h3>
+        <div class="now-tag">Founder & CEO · Advisory & AI</div>
+        <p>Strategic counsel, AI readiness scoring (VAY Score™), and capital matchmaking across Europe and Asia. Tallinn-registered, with operating bases in Munich, Mumbai and Dubai.</p>
+        <div class="now-data">
+          <div><div class="n">4</div><div class="l">Bases · Global</div></div>
+          <div><div class="n">5<em>+</em></div><div class="l">Strategic Corridors</div></div>
+        </div>
+      </div>
+      <div class="now-card">
+        <div class="now-roman">ii.</div>
+        <h3>House of <em>Collaboration</em></h3>
+        <div class="now-tag">Co-Founder · Davos</div>
+        <p>Annual flagship convening at Davos - invitation-only platform for AI readiness, GovTech, sovereign infrastructure, and capital deployment. Now in its third edition.</p>
+        <div class="now-data">
+          <div><div class="n">860<em>+</em></div><div class="l">Davos Delegates</div></div>
+          <div><div class="n">70<em>+</em></div><div class="l">Countries</div></div>
+          <div><div class="n">USD 3T</div><div class="l">GDP in the Room</div></div>
+          <div><div class="n">3<sup style="font-size:.5em">rd</sup></div><div class="l">Edition · Jan 2027</div></div>
+        </div>
+      </div>
+      <div class="now-card">
+        <div class="now-roman">iii.</div>
+        <h3>Estonian <em>Leap</em></h3>
+        <div class="now-tag">Consortium Anchor · Bilateral PPP</div>
+        <p>Third in the Tiger Leap / AI Leap lineage - three strategic corridors connecting Estonia to India, Vietnam and the Philippines, with EU co-financing through Horizon Europe and Global Gateway 2027-28.</p>
+        <div class="now-data">
+          <div><div class="n">€3B</div><div class="l">Corridor Target by 2033</div></div>
+          <div><div class="n">200<em>+</em></div><div class="l">Delegates · 30+ Countries</div></div>
+          <div><div class="n">100M<em>+</em></div><div class="l">Media Reach</div></div>
+          <div><div class="n">4</div><div class="l">Ministers Engaged</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 — BACKGROUND -->
+<section id="background">
+  <div class="wrap">
+    <div class="label">03 - Background</div>
+    <h2 class="section-h">Career, education & <em>institutional reach</em>.</h2>
+    <div class="bg-grid">
+      <div class="bg-block">
+        <h4>Career</h4>
+        <ul class="bg-list">
+          <li>
+            <div class="bg-role">Founder & CEO<em>Deep-tech advisory · AI readiness · sovereign convening</em></div>
+            <div class="bg-org">J3D.AI Labs OÜ</div>
+          </li>
+          <li>
+            <div class="bg-role">Co-Founder<em>Layer-1 blockchain · token economy infrastructure</em></div>
+            <div class="bg-org">Web3 Venture</div>
+          </li>
+          <li>
+            <div class="bg-role">Co-Founder<em>Mentorship programme, with Frankfurt School of Finance & Management Blockchain Center</em></div>
+            <div class="bg-org">DLT Talents</div>
+          </li>
+          <li>
+            <div class="bg-role">Strategy & Innovation<em>Cybersecurity, NextGenIT, enterprise transformation</em></div>
+            <div class="bg-org">Allianz SE</div>
+          </li>
+          <li>
+            <div class="bg-role">Management Consultant<em>Large-scale M&A · CEO's office mandates · digital transformation</em></div>
+            <div class="bg-org">McKinsey & Co</div>
+          </li>
+          <li>
+            <div class="bg-role">Operator<em>Asia-market venture scaling · early-career foundation</em></div>
+            <div class="bg-org">Rocket Internet</div>
+          </li>
+          <li>
+            <div class="bg-role">Mentor & Business Coach<em>Across global startup accelerator programmes</em></div>
+            <div class="bg-org">Antler · Techstars · Plug&Play</div>
+          </li>
+        </ul>
+      </div>
+      <div class="bg-block">
+        <h4>Education & Training</h4>
+        <ul class="bg-list">
+          <li>
+            <div class="bg-role">MBA<em>International Business · President, Global Leadership Club · 2017</em></div>
+            <div class="bg-org">INSEAD</div>
+          </li>
+          <li>
+            <div class="bg-role">MBA<em>Marketing · 2012-2013</em></div>
+            <div class="bg-org">University of Pittsburgh<br/>Katz Graduate School of Business</div>
+          </li>
+          <li>
+            <div class="bg-role">M.Sc. & B.Sc.<em>Business Management · 2008-2013</em></div>
+            <div class="bg-org">University of Augsburg</div>
+          </li>
+          <li>
+            <div class="bg-role">International Business<em>Visiting · 2010</em></div>
+            <div class="bg-org">American University · DC</div>
+          </li>
+          <li>
+            <div class="bg-role">International Relations<em>Visiting</em></div>
+            <div class="bg-org">Harvard University</div>
+          </li>
+          <li>
+            <div class="bg-role">Blockchain Education<em>2020-2021</em></div>
+            <div class="bg-org">Frankfurt School of Finance & Management</div>
+          </li>
+          <li>
+            <div class="bg-role">SIY · Search Inside Yourself<em>Mindfulness training developed at Google</em></div>
+            <div class="bg-org">Google · SIY</div>
+          </li>
+          <li>
+            <div class="bg-role">ESG Global Competent Boards<em>Board-level ESG strategy designation</em></div>
+            <div class="bg-org">Competent Boards</div>
+          </li>
+          <li>
+            <div class="bg-role">Mindfulness Practitioner<em>Trained in the Thich Nhat Hanh lineage · Plum Village</em></div>
+            <div class="bg-org">Long-form Practice</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bg-sub">Partners & Clients</div>
+    <div class="name-slider" aria-label="Partners and clients">
+      <div class="name-track">
+        <span class="name-item">Deloitte</span>
+        <span class="name-item">Palo Alto Networks</span>
+        <span class="name-item">ESMT Berlin</span>
+        <span class="name-item">Frankfurt School of Finance</span>
+        <span class="name-item">Antler</span>
+        <span class="name-item">MFA Estonia</span>
+        <span class="name-item">Allianz</span>
+        <span class="name-item">Telefónica</span>
+        <span class="name-item">Horasis</span>
+        <span class="name-item">ITU</span>
+        <span class="name-item">Security Research Labs</span>
+        <!-- Loop -->
+        <span class="name-item" aria-hidden="true">Deloitte</span>
+        <span class="name-item" aria-hidden="true">Palo Alto Networks</span>
+        <span class="name-item" aria-hidden="true">ESMT Berlin</span>
+        <span class="name-item" aria-hidden="true">Frankfurt School of Finance</span>
+        <span class="name-item" aria-hidden="true">Antler</span>
+        <span class="name-item" aria-hidden="true">MFA Estonia</span>
+        <span class="name-item" aria-hidden="true">Allianz</span>
+        <span class="name-item" aria-hidden="true">Telefónica</span>
+        <span class="name-item" aria-hidden="true">Horasis</span>
+        <span class="name-item" aria-hidden="true">ITU</span>
+        <span class="name-item" aria-hidden="true">Security Research Labs</span>
+      </div>
+    </div>
+
+    <div class="bg-sub">Selected Stages</div>
+    <div class="stages-row">
+      <span>TEDx MIT · Boston</span>
+      <span>Horasis · Asia & Global</span>
+      <span>Bits & Pretzels · Munich</span>
+      <span>SAS Institute</span>
+      <span>Technical University of Munich</span>
+      <span>INSEAD Tech Talk X</span>
+      <span>Davos</span>
+      <span>ETHDenver</span>
+      <span>Paris Blockchain Week</span>
+      <span>Berlin · Global Social Business Summit</span>
+      <span>Consensus 2022</span>
+      <span>DLD Conference · Munich</span>
+    </div>
+  </div>
+</section>
+
+<!-- 04 — WRITINGS -->
+<section id="writings">
+  <div class="wrap">
+    <div class="label">04 - Writings</div>
+    <h2 class="section-h">Books, reports & <em>whitepapers</em>.</h2>
+    <div class="works-grid">
+      <div class="work">
+        <div class="work-tag"><span class="lab">Book · Author</span><span>2019</span></div>
+        <h4>Beautiful Brains <em>Change Tomorrow</em>... Today</h4>
+        <p>A manifesto for sustainable innovation. Honest conversations with change-makers including Dr. Martin R. Stuchtey, Dr. Ralf Schneider, Sylvie Barbier, Jan Dzulko, Luis Hanemann and Veronika Schweighart.</p>
+        <a class="wcta" href="http://www.bit.ly/beautifulbrainspdf">Read book →</a>
+      </div>
+      <div class="work">
+        <div class="work-tag"><span class="lab">Book · Co-Author</span><span>2025</span></div>
+        <h4>Mindful Poems - <em>100 Voices, 100 Visual Koans</em></h4>
+        <p>Compiled by Shamash Alidina (bestselling author of <i>Mindfulness for Dummies</i>). 100 contemplative voices and visual koans on micro-moments of stillness.</p>
+        <a class="wcta" href="https://www.linkedin.com/in/beautifulbrains/">Learn more →</a>
+      </div>
+      <div class="work">
+        <div class="work-tag"><span class="lab">Whitepaper · Publisher</span><span>2025</span></div>
+        <h4>Our World in <em>2125</em> - Foresight</h4>
+        <p>Published by Yip Thy-Diep Ta. Forty-two global experts, nine visions of the future - in collaboration with the Bavarian Foresight Institute (TH Ingolstadt). Presented at Davos 2025.</p>
+        <a class="wcta" href="https://docs.j3d.ai/hubfs/Davos%20-%20Foresight%20Whitepaper%20-%20Our%20World%20in%202125.pdf">Download PDF →</a>
+      </div>
+      <div class="work">
+        <div class="work-tag"><span class="lab">Allianz SE · DAX40</span><span>Enterprise series</span></div>
+        <h4>Allianz NextGenIT & <em>Cybersecurity</em> Think Tank</h4>
+        <p>Co-author across 15+ whitepapers building the cybersecurity roadmap of a DAX40 enterprise - strategic decision-making under the NextGenIT and CISO mandate.</p>
+        <a class="wcta" href="https://calendly.com/j3d-ai/hoc">Request access →</a>
+      </div>
+      <div class="work">
+        <div class="work-tag"><span class="lab">ESMT Berlin</span><span>Recognition</span></div>
+        <h4>SyntAIgration - <em>CyberBrains</em> at ESMT</h4>
+        <p>3-day intervention with 32 thought leaders across <em>Deloitte · Allianz · Palo Alto Networks · ESMT Berlin</em> in AI, cybersecurity, philosophy and governance. Recognised as a Deep Tech Institute initiative.</p>
+        <a class="wcta" href="https://esmt.berlin/faculty-research/dsi/syntAIgration">View at ESMT →</a>
+      </div>
+      <div class="work">
+        <div class="work-tag"><span class="lab">McKinsey · Co-Author</span><span>2015 · 2016</span></div>
+        <h4>Bayern <em>2025</em></h4>
+        <p>Co-author of "Bayern 2025" (2015) - McKinsey study identifying change drivers for the German state of Bavaria; graduate of McKinsey Germany Marketing & Sales College 2016.</p>
+      </div>
+      <div class="work">
+        <div class="work-tag"><span class="lab">Deloitte</span><span>2022</span></div>
+        <h4>The Antifragile Web3 - <em>a cybernetical view</em></h4>
+        <p>Chapter contribution within Deloitte's <i>Cybersecurity: The Supreme Discipline for Agile Organisations and Cybernetic Governance</i> - applying cybernetic principles to Web3 resilience.</p>
+        <a class="wcta" href="https://www2.deloitte.com/content/dam/Deloitte/de/Documents/financial-services/Deloitte-Cybersecurity-Agile-Organisations-Cybernetic-Governance-EN.pdf">Read chapter →</a>
+      </div>
+      <div class="work">
+        <div class="work-tag"><span class="lab">Journal · Co-Author</span><span>2016</span></div>
+        <h4>(R)evolution of the <em>insurance agency channel</em></h4>
+        <p>"Efficiency gains through digitization along the sales funnel." Co-authored with McKinsey colleagues - <i>Journal for Insurance</i>, Vol. 67(6), 2016.</p>
+      </div>
+      <div class="work">
+        <div class="work-tag"><span class="lab">Annual Report · Joint</span><span>2026</span></div>
+        <h4>HoC Davos 2026 - <em>Insights Report</em></h4>
+        <p>Outcomes across AI readiness, GovTech, sovereign infrastructure and capital deployment from 860 delegates and 70+ countries at the third edition of the House of Collaboration.</p>
+        <a class="wcta" href="https://docs.j3d.ai/hubfs/J3D.AI%20Davos%20Insights%20Report%202025.pdf">Download PDF →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 — MEDIA -->
+<section id="media">
+  <div class="wrap">
+    <div class="label">05 - Media</div>
+    <h2 class="section-h">Reach, <em>features</em> & press.</h2>
+
+    <div class="reach-block">
+      <div class="reach-stats">
+        <div class="rstat">
+          <div class="n">100M<em>+</em></div>
+          <div class="l">Total Media Reach</div>
+        </div>
+        <div class="rstat">
+          <div class="n">500K<em>+</em></div>
+          <div class="l">Cumulative YouTube Views</div>
+        </div>
+        <div class="rstat">
+          <div class="n">35K<em>+</em></div>
+          <div class="l">LinkedIn Network</div>
+        </div>
+        <div class="rstat">
+          <div class="n">60<em>+</em></div>
+          <div class="l">Countries · Stages & Press</div>
+        </div>
+      </div>
+      <div class="featured">
+        <div class="feat">
+          <div class="feat-tag"><span>Video · TEDx</span><span>MIT</span></div>
+          <h5>A World of <em>Balance & Prosperity</em></h5>
+          <a class="feat-link" href="https://www.youtube.com/watch?v=HC3KUg-jMqE">Watch on YouTube →</a>
+        </div>
+        <div class="feat">
+          <div class="feat-tag"><span>Talk · Heartfulness</span><span>Web3</span></div>
+          <h5>Heartfulness <em>in Web3</em></h5>
+          <a class="feat-link" href="https://www.youtube.com/watch?v=_e1xWqH99e0">Watch on YouTube →</a>
+        </div>
+        <div class="feat">
+          <div class="feat-tag"><span>Profile</span><span>Long-form</span></div>
+          <h5>Women With Impact #53</h5>
+          <a class="feat-link" href="https://womenwithimpact.substack.com/p/women-with-impact-53-yip-thy-diep">Read interview →</a>
+        </div>
+        <div class="feat">
+          <div class="feat-tag"><span>Interview</span><span>Tech for Good</span></div>
+          <h5>Transformation <em>Jedis</em></h5>
+          <a class="feat-link" href="https://transformforvalue.com/tech-for-good-transformation-jedis-with-yip-thy-diep-ta/">Read interview →</a>
+        </div>
+        <div class="feat">
+          <div class="feat-tag"><span>Profile</span><span>LinkedIn</span></div>
+          <h5>Connect on <em>LinkedIn</em></h5>
+          <a class="feat-link" href="https://www.linkedin.com/in/beautifulbrains/">Open profile →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="media-h2 spaced">Press Coverage</div>
+    <div class="cov-grid">
+      <div class="cov">
+        <div class="cov-pub">The New York Times</div>
+        <div class="cov-meta"><span>US · ~90M monthly</span><span>Davos 2026</span></div>
+        <h4>The new Davos houses, and what they signal about <em>diplomacy</em></h4>
+        <a class="ccta" href="https://www.nytimes.com/2026/01/20/business/davos-trump.html">Read coverage →</a>
+      </div>
+      <div class="cov">
+        <div class="cov-pub">Blick</div>
+        <div class="cov-meta"><span>Switzerland · Davos</span><span>Lead partner</span></div>
+        <h4>Estland begrüsst Partner in <em>Tiny Häusern</em></h4>
+        <a class="ccta" href="https://www.blick.ch/wirtschaft/wef/geschaefte-in-vertraulichem-rahmen-estland-begruesst-partner-in-tiny-haeusern-id21613289.html">Read interview →</a>
+      </div>
+      <div class="cov">
+        <div class="cov-pub">MFA Estonia</div>
+        <div class="cov-meta"><span>Estonia · Sovereign</span><span>Endorsement</span></div>
+        <h4>This week in Davos - <em>Estonian Leap</em></h4>
+        <a class="ccta" href="https://www.linkedin.com/posts/ministry-of-foreign-affairs-of-estonia_this-week-in-davos-we-hosted-estonian-leap-activity-7420468961634385920-O3Rb">Read post →</a>
+      </div>
+      <div class="cov">
+        <div class="cov-pub">Cointelegraph</div>
+        <div class="cov-meta"><span>Global · Crypto</span><span>Davos</span></div>
+        <h4>The women of crypto <em>take over Davos</em></h4>
+        <a class="ccta" href="https://cointelegraph.com/news/the-women-of-crypto-take-over-davos-wef">Read article →</a>
+      </div>
+      <div class="cov">
+        <div class="cov-pub">Vietcetera</div>
+        <div class="cov-meta"><span>Vietnam · Feature</span><span>Long-form</span></div>
+        <h4>Vietnamese-German Crypto Guru leads <em>women empowerment</em></h4>
+        <a class="ccta" href="https://vietcetera.com/en/vietnamese-german-crypto-guru-leads-women-empowerment-in-the-blockchain-economy">Read feature →</a>
+      </div>
+      <div class="cov">
+        <div class="cov-pub">Coindesk</div>
+        <div class="cov-meta"><span>US · Crypto</span><span>ETHDenver</span></div>
+        <h4>BUIDLing among the chaos - <em>what devs discussed</em></h4>
+        <a class="ccta" href="https://www.coindesk.com/tech/2022/02/23/buidling-among-the-chaos-what-devs-discussed-at-ethdenver">Read coverage →</a>
+      </div>
+      <div class="cov">
+        <div class="cov-pub">INSEAD Knowledge</div>
+        <div class="cov-meta"><span>EU · Academic</span><span>Leadership</span></div>
+        <h4>Battling <em>Covid-19 Brain</em> - leadership in uncertainty</h4>
+        <a class="ccta" href="https://knowledge.insead.edu/leadership-organisations/battling-covid-19-brain">Read article →</a>
+      </div>
+      <div class="cov">
+        <div class="cov-pub">Bitget</div>
+        <div class="cov-meta"><span>Davos · 2024</span><span>Capital</span></div>
+        <h4>USD 10M for <em>women's welfare</em> - Davos announcement</h4>
+        <a class="ccta" href="https://www.bitget.com/news/detail/12560603879687">Read announcement →</a>
+      </div>
+      <div class="cov">
+        <div class="cov-pub">Rallypoint PR</div>
+        <div class="cov-meta"><span>US · Q&A</span><span>Long-form</span></div>
+        <h4>A Q&A with <em>Thy-Diep "Yip" Ta</em></h4>
+        <a class="ccta" href="https://rallypoint.pr/a-qa-with-thy-diep-yip-ta/">Read interview →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 — AWARDS -->
+<section id="awards">
+  <div class="wrap">
+    <div class="label">06 - Awards</div>
+    <h2 class="section-h">Selected <em>recognitions</em>.</h2>
+    <div class="aw-list">
+      <div class="aw">
+        <div class="aw-l">Guinness World Record Holder<small>Project 195 - 195 women, 195 UN countries, 528 Hz. Premiered Davos 2025, awarded Jun 2025.</small></div>
+        <div class="aw-r">World Record</div>
+      </div>
+      <div class="aw">
+        <div class="aw-l">Top 100 Women in <em>Web3</em><small>Listed alongside Catherine Wood (ArkInvest), Laura Shin (Unchained).</small></div>
+        <div class="aw-r">Industry · 2022</div>
+      </div>
+      <div class="aw">
+        <div class="aw-l">TEDx MIT Speaker<small>"Web3 contribution for a World of Balance & Prosperity" - Boston Studio.</small></div>
+        <div class="aw-r">MIT · 2022</div>
+      </div>
+      <div class="aw">
+        <div class="aw-l">ETHDenver - <em>Project Meditate to Earn</em><small>Hackathon winner, judged by Vitalik Buterin. Impact Track Prize + Celebrity Judge Award.</small></div>
+        <div class="aw-r">ETHDenver · 2022</div>
+      </div>
+      <div class="aw">
+        <div class="aw-l">Stereopsia <em>Lumière Award</em><small>Best VR Technical Achievement, EMEA - for <i>Mind the Brain!</i></small></div>
+        <div class="aw-r">Stereopsia · 2020</div>
+      </div>
+      <div class="aw">
+        <div class="aw-l">New Realities <em>Award</em><small>1E9 / XR HUB Bavaria / Huawei Germany competition.</small></div>
+        <div class="aw-r">XR · 2021</div>
+      </div>
+      <div class="aw">
+        <div class="aw-l">21 Women in <em>Blockchain</em><small>Curated list of leaders shaping decentralised finance.</small></div>
+        <div class="aw-r">Fintech Review · 2021</div>
+      </div>
+      <div class="aw">
+        <div class="aw-l">36 Women <em>Revolutionising Crypto</em><small>Profiled for work in education and gender equity in deep tech.</small></div>
+        <div class="aw-r">Techround · 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="label">Contact</div>
+    <h2 class="section-h">Let's <em>collaborate</em>.</h2>
+    <div class="contact-grid">
+      <div>
+        <h4>Direct</h4>
+        <p><a href="mailto:yip@j3d.ai">yip@j3d.ai</a><br/><a href="https://wa.me/491794391135">+49 179 4391135</a></p>
+        <h4>Elsewhere</h4>
+        <p><a href="https://www.linkedin.com/in/beautifulbrains/">LinkedIn</a> · <a href="https://calendly.com/j3d-ai/hoc">Calendly</a></p>
+      </div>
+      <div>
+        <h4>Bases</h4>
+        <p>Munich · Tallinn<br/>Mumbai · Dubai</p>
+      </div>
+      <div>
+        <h4>Open To</h4>
+        <ul class="open-list">
+          <li>Technology investments</li>
+          <li>Fundraising mandates</li>
+          <li>Keynote & panel invitations</li>
+          <li>Sovereign delegations</li>
+          <li>Board & advisory seats</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Yip Thy-Diep Ta · A practice of <em><a href="https://j3d.ai">J3D.AI Labs OÜ</a></em>
+</footer>
+
+</body>
+</html>

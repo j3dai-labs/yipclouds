@@ -194,12 +194,24 @@ h1.name em{font-style:italic;color:var(--lavender);font-weight:400}
 
 .bg-sub{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:64px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
 
-.stage-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 0;padding:0;list-style:none}
+.stage-photos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:20px 0 0;padding:0;list-style:none}
+.stage-photos li{grid-column:span 2}
+.stage-photos li:nth-child(n+4){grid-column:span 3}
+.stage-photos li:nth-child(n+4) img{aspect-ratio:21/9;object-position:50% 55%}
+.stage-photos a{display:block;border:none;color:inherit}
+.stage-photos a:hover figcaption{color:var(--ink)}
+.proof-card{aspect-ratio:16/9;border-radius:3px;background:var(--indigo);color:var(--paper);padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 0 0 1px var(--rule)}
+.proof-card .pc-src{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
+.proof-card .pc-title{font-family:var(--serif);font-size:27px;line-height:1.1;font-weight:500}
+.proof-card .pc-meta{font-family:var(--body);font-size:13px;line-height:1.5;color:var(--ice)}
+.vid{position:relative}
+.vid::after{content:"";position:absolute;left:14px;bottom:14px;width:52px;height:36px;border-radius:10px;background:rgba(26,25,48,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23FAF8F4'/%3E%3C/svg%3E") center/22px no-repeat}
+a:hover .vid::after{background-color:#c4302b}
 .stage-photos figure{margin:0}
-.stage-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px var(--rule)}
+.stage-photos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px var(--rule)}
 .stage-photos img.contain{object-fit:contain;background:#4A99E4}
 .stage-photos figcaption{margin-top:8px;font-family:var(--rounded);font-size:13px;font-weight:500;color:var(--muted)}
-@media (max-width:860px){.stage-photos{grid-template-columns:1fr}}
+@media (max-width:860px){.stage-photos{grid-template-columns:1fr}.stage-photos li,.stage-photos li:nth-child(n+4){grid-column:auto}}
 
 /* ─── AS SEEN IN STRIP ─── */
 .as-seen-in{padding:48px 28px;border-top:1px solid var(--rule);background:var(--paper-2)}
@@ -638,9 +650,12 @@ h1.name{animation:fadeUp 1s ease both;animation-delay:.18s}
       <span>DLD Conference · Munich</span>
       <span>Enlighten Summit · Geneva</span>
       <span>Happiness at Work Summit</span>
+      <span>INSEAD · Neuroscience for Businesses (Guest Speaker)</span>
     </div>
     <ul class="stage-photos">
-      <li><figure><img src="/assets/yip-eeg-neurotech-session.webp" width="720" height="540" loading="lazy" style="object-position:50% 40%" alt="Yip Thy-Diep Ta running a live neurotech headset session"><figcaption>Neurotech session · EEG & AI</figcaption></figure></li>
+      <li><figure><img src="/assets/yip-eeg-neurotech-session.webp" width="720" height="540" loading="lazy" style="object-position:50% 12%" alt="Yip Thy-Diep Ta running a live neurotech headset session"><figcaption>Neurotech session · EEG & AI</figcaption></figure></li>
+      <li><a href="https://knowledge.insead.edu/leadership-organisations/battling-covid-19-brain" target="_blank" rel="noopener"><figure><div class="proof-card" role="img" aria-label="INSEAD Knowledge article: Battling Covid-19 Brain"><span class="pc-src">INSEAD Knowledge</span><span class="pc-title">Battling ‘Covid-19 Brain’</span><span class="pc-meta">Prof. Hilke Plassmann, Decision Neuroscience &amp; Marketing · 2020</span></div><figcaption>INSEAD · Guest speaker, Neuroscience for Businesses (MBA)</figcaption></figure></a></li>
+      <li><a href="https://www.youtube.com/watch?v=2b2YhF_OL9A" target="_blank" rel="noopener"><figure><div class="vid"><img src="https://i.ytimg.com/vi/2b2YhF_OL9A/maxresdefault.jpg" width="1280" height="720" loading="lazy" alt="Video: Neuralink and the Future of Work, interview with Yip Thy Diep Ta"></div><figcaption>Neuralink & the Future of Work · SingularityNET interview</figcaption></figure></a></li>
       <li><figure><img src="/assets/yip-enlighten-summit-geneva-2026.webp" width="598" height="448" loading="lazy" alt="Yip Thy-Diep Ta on a panel at Enlighten Summit, Geneva, September 2026"><figcaption>Enlighten Summit · Geneva · 2026</figcaption></figure></li>
       <li><figure><img class="contain" src="/assets/yip-happiness-at-work-summit-2019.webp" width="720" height="373" loading="lazy" alt="Happiness at Work Online Summit 2019 speaker announcement"><figcaption>Happiness at Work Summit · 2019</figcaption></figure></li>
     </ul>

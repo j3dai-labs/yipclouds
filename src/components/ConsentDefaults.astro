@@ -1,0 +1,11 @@
+---
+// Google Consent Mode v2 defaults. Goes first in <head>, before any other script,
+// so every Google signal starts denied until the visitor chooses.
+// Same file on j3d.ai, kevinvarend.com and yipclouds.com.
+---
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", functionality_storage: "granted", security_storage: "granted", wait_for_update: 500 });
+  gtag("set", "ads_data_redaction", true);
+</script>

@@ -16,6 +16,8 @@ async def run(engine):
     b = await engine.launch()
     for w in (390, 820, 1440):
         page = await b.new_page(viewport={"width": w, "height": 900})
+        # Cookie choice made up front (Reject), so the banner does not cover the UI under test; scripts/test-consent.py covers the banner.
+        await page.add_init_script("try{localStorage.setItem('j3d_consent',JSON.stringify({analytics:false,t:Date.now()}))}catch(e){}")
         errs = []
         page.on("pageerror", lambda e: errs.append("pageerror " + str(e)[:160]))
         page.on("console", lambda m: errs.append("console " + m.text[:160]) if m.type == "error" else None)

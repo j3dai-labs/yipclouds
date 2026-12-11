@@ -1,0 +1,134 @@
+---
+// Cookie consent with Google Consent Mode v2 (defaults are set first in <head> by
+// ConsentDefaults.astro). The only optional tool is Google Analytics (GA4,
+// G-W18JEVSYFS, one property for j3d.ai, kevinvarend.com and yipclouds.com; the
+// hostname in page_location tells the sites apart). It loads only after consent.
+// No advertising or marketing tags. Reject is as easy as accept. The choice is kept
+// for 6 months in localStorage (j3d_consent) and can be changed at any time from the
+// footer ("Cookie settings") or any element with data-open-cookie-settings.
+// A browser that sends Global Privacy Control is treated as "reject" without asking.
+// Same file on all three sites; only the policy links differ.
+interface Props { policy?: string; privacy?: string }
+const { policy = "/legal/cookies/", privacy } = Astro.props;
+const preview = import.meta.env.PUBLIC_PREVIEW === "1";
+const ids = { ga4: "G-W18JEVSYFS" };
+---
+<div class="cc" id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-title" hidden>
+  <div class="cc-box">
+    <h2 id="cc-title">Your privacy</h2>
+    <p>We use cookies that are needed for the site to work. With your consent we also use Google Analytics to understand, in aggregate, how the site is used. We do not use advertising or marketing cookies. <a href={policy}>Cookie policy</a>{privacy && <Fragment> · <a href={privacy}>Privacy policy</a></Fragment>}</p>
+    <form class="cc-prefs" id="cc-prefs" hidden>
+      <label><input type="checkbox" checked disabled /> <span><strong>Necessary</strong> Always on. Security and your cookie choice.</span></label>
+      <label><input type="checkbox" name="analytics" /> <span><strong>Analytics</strong> Google Analytics, in aggregate.</span></label>
+    </form>
+    <div class="cc-actions">
+      <button type="button" class="btn btn-line" data-cc="reject">Reject optional</button>
+      <button type="button" class="btn btn-line" data-cc="settings" id="cc-settings">Settings</button>
+      <button type="button" class="btn btn-line" data-cc="save" id="cc-save" hidden>Save choice</button>
+      <button type="button" class="btn btn-solid" data-cc="accept">Accept analytics</button>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ ids, preview }}>
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+    // Events go to Google only after consent; before that they are dropped, never queued.
+    window.j3dTrack = function (name, params) { if (window.__j3dAnalytics) gtag("event", name, params || {}); };
+    if (window.__j3dConsentBound) return; // bind once, also if pages are ever swapped client-side
+    window.__j3dConsentBound = true;
+    var KEY = "j3d_consent", loaded = false;
+    var $ = function (id) { return document.getElementById(id); };
+    var gpc = navigator.globalPrivacyControl === true;
+    function read() { try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && Date.now() - v.t < 182 * 864e5 ? v : null; } catch (e) { return null; } }
+    function write(v) { v.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+    function vitals() {
+      // Core Web Vitals (LCP, CLS, INP) as GA4 events, sent once when the page is hidden.
+      if (!("PerformanceObserver" in window)) return;
+      var lcp = 0, cls = 0, inp = 0, sent = false;
+      function watch(type, fn, extra) { try { var o = { type: type, buffered: true }; for (var k in extra || {}) o[k] = extra[k]; new PerformanceObserver(function (l) { l.getEntries().forEach(fn); }).observe(o); } catch (e) {} }
+      watch("largest-contentful-paint", function (e) { lcp = e.startTime; });
+      watch("layout-shift", function (e) { if (!e.hadRecentInput) cls += e.value; });
+      watch("event", function (e) { if (e.interactionId && e.duration > inp) inp = e.duration; }, { durationThreshold: 40 });
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState !== "hidden" || sent || !window.__j3dAnalytics) return;
+        sent = true;
+        var p = { non_interaction: true, transport_type: "beacon", page_location: location.href };
+        if (lcp) j3dTrack("LCP", Object.assign({ value: Math.round(lcp), metric_value: Math.round(lcp) }, p));
+        j3dTrack("CLS", Object.assign({ value: Math.round(cls * 1000), metric_value: Math.round(cls * 1000) / 1000 }, p));
+        if (inp) j3dTrack("INP", Object.assign({ value: Math.round(inp), metric_value: Math.round(inp) }, p));
+      });
+    }
+    function apply(v) {
+      gtag("consent", "update", { analytics_storage: v.analytics ? "granted" : "denied" });
+      window.__j3dAnalytics = !!v.analytics && !preview;
+      if (preview) return; // the review build never loads trackers
+      if (v.analytics && !loaded) {
+        loaded = true;
+        var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + ids.ga4; document.head.appendChild(s);
+        gtag("js", new Date());
+        // config sends the page_view; page_location carries the hostname that separates the three sites.
+        gtag("config", ids.ga4, { page_location: location.href, page_title: document.title });
+        vitals();
+      }
+    }
+    function open(withPrefs) {
+      var box = $("cc"), prefs = $("cc-prefs"); if (!box) return;
+      var v = read() || {};
+      prefs.analytics.checked = !!v.analytics;
+      prefs.hidden = !withPrefs; $("cc-save").hidden = !withPrefs; $("cc-settings").hidden = !!withPrefs;
+      box.hidden = false;
+    }
+    function choose(v) { write(v); apply(v); var box = $("cc"); if (box) box.hidden = true; }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("#cc [data-cc]");
+      if (a) {
+        var k = a.getAttribute("data-cc"), prefs = $("cc-prefs");
+        if (k === "accept") choose({ analytics: true });
+        if (k === "reject") choose({ analytics: false });
+        if (k === "settings") open(true);
+        if (k === "save") choose({ analytics: prefs.analytics.checked });
+        return;
+      }
+      var t = e.target.closest && e.target.closest("[data-open-cookie-settings], a[href$='/legal/cookies/#settings']");
+      if (t) { e.preventDefault(); open(true); return; }
+      // Conversion clicks, the same names on all three sites.
+      var l = e.target.closest && e.target.closest("a[href]"); if (!l) return;
+      var h = l.getAttribute("href") || "", name = "";
+      if (/\/hoc\/join\/?(#|$)/.test(h)) name = "join_click";
+      else if (/airtable\.com/.test(h)) name = "apply_click";
+      else if (/\/hoc\/partners\//.test(h)) name = "partner_click";
+      else if (/luma\.com/.test(h)) name = "luma_click";
+      else if (/#contact$/.test(h)) name = "talk_to_team_click";
+      if (name) j3dTrack(name, { link_url: l.href, page: location.pathname });
+    });
+    // Client-side page swaps (if ever enabled) count as page views too.
+    document.addEventListener("astro:after-swap", function () {
+      if (window.__j3dAnalytics) gtag("event", "page_view", { page_location: location.href, page_title: document.title });
+    });
+    var saved = read();
+    if (saved) apply(saved);
+    else if (gpc) apply({ analytics: false });
+    else open(false);
+  })();
+</script>
+
+<style is:global>
+  .cc { position: fixed; inset: auto 16px 16px auto; z-index: 60; max-width: 440px; width: calc(100vw - 32px); }
+  .cc[hidden] { display: none; }
+  .cc-box { background: var(--white); color: var(--navy); border-radius: var(--radius); padding: 24px; box-shadow: 0 18px 50px rgba(20, 18, 50, 0.28); border: 1px solid var(--line); }
+  .cc h2 { font-family: var(--serif); font-size: 26px; margin: 0 0 8px; font-weight: 600; color: var(--navy); }
+  .cc p { font-size: 14.5px; line-height: 1.55; margin: 0; color: var(--navy); }
+  .cc a { color: var(--purple-ink); }
+  .cc-prefs { display: grid; gap: 12px; margin-top: 16px; font-size: 14px; }
+  .cc-prefs[hidden] { display: none; }
+  .cc-prefs label { display: flex; gap: 10px; align-items: flex-start; }
+  .cc-prefs input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--purple-ink); flex: none; }
+  .cc-prefs strong { display: block; }
+  .cc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .cc-actions .btn { min-height: 44px; padding: 0 16px; font-size: 12px; flex: 1 1 auto; color: var(--navy); }
+  .cc-actions .btn-solid { color: var(--white); background: var(--navy); }
+  .cc-actions .btn-solid:hover { background: var(--purple-ink); }
+  .cc-actions [hidden] { display: none; }
+</style>

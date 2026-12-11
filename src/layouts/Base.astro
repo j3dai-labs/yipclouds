@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 import { SITE } from "../lib";
+import ConsentDefaults from "../components/ConsentDefaults.astro";
+import CookieConsent from "../components/CookieConsent.astro";
 interface Props { title: string; description: string; path?: string; schema?: object[]; noindex?: boolean }
 const { title, description, path = "/", schema = [], noindex = false } = Astro.props;
 const canonical = new URL(path, SITE).href;
@@ -11,6 +13,7 @@ const og = `${SITE}/og/yipclouds.jpg`;
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <ConsentDefaults />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
@@ -50,5 +53,6 @@ const og = `${SITE}/og/yipclouds.jpg`;
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <slot />
+  <CookieConsent policy="https://j3d.ai/legal/cookies/" privacy="https://j3d.ai/legal/privacy/" />
 </body>
 </html>

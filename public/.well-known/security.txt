@@ -1,0 +1,5 @@
+Contact: mailto:primary@j3d.ai
+Expires: 2027-12-11T00:00:00.000Z
+Preferred-Languages: en, de
+Canonical: https://yipclouds.com/.well-known/security.txt
+Policy: https://j3d.ai/legal/privacy/

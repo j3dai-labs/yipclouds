@@ -1,0 +1,7 @@
+{
+  "name": "Blick",
+  "list": "featured",
+  "logo": "/images/logos/blick-logo.webp",
+  "order": 30,
+  "public": true
+}

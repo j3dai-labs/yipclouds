@@ -1,0 +1,243 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import LogoMarquee from "../components/LogoMarquee.astro";
+import { SITE, sorted, profile, logos } from "../lib";
+
+const p = await profile();
+const ventures = await sorted("ventures");
+const all = await sorted("career");
+const career = all.filter((c) => c.kind === "career");
+const education = all.filter((c) => c.kind === "education");
+const training = all.filter((c) => c.kind === "training");
+const writings = await sorted("writings");
+const press = await sorted("press");
+const media = await sorted("media");
+const awards = await sorted("awards");
+const featured = await logos("featured");
+const partners = await logos("partners");
+
+const title = "Yip Thy Diep Ta · Co-founder and CEO, J3D.AI";
+const description = "Yip Thy Diep Ta is Co-founder and CEO of J3D.AI and co-founder of House of Collaboration in Davos. Former McKinsey consultant, INSEAD MBA, TEDx MIT speaker and Guinness World Record holder.";
+
+const person = {
+  "@type": "Person",
+  "@id": `${SITE}/#person`,
+  name: p.name,
+  alternateName: p.alternateNames,
+  givenName: "Yip Thy Diep",
+  familyName: "Ta",
+  url: `${SITE}/`,
+  image: `${SITE}/images/yip-thy-diep-ta-portrait.webp`,
+  jobTitle: "Co-founder and CEO",
+  description,
+  email: `mailto:${p.email}`,
+  worksFor: [
+    { "@type": "Organization", "@id": "https://j3d.ai/#organization", name: "J3D.AI", url: "https://j3d.ai/" },
+    { "@type": "Organization", name: "House of Collaboration", url: "https://j3d.ai/hoc/" },
+  ],
+  founder: [{ "@type": "Organization", name: "DLT Talents" }],
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "INSEAD" },
+    { "@type": "CollegeOrUniversity", name: "University of Pittsburgh, Katz Graduate School of Business" },
+    { "@type": "CollegeOrUniversity", name: "University of Augsburg" },
+    { "@type": "CollegeOrUniversity", name: "Frankfurt School of Finance and Management" },
+    { "@type": "Organization", name: "McKinsey & Company" },
+    { "@type": "Organization", name: "Allianz SE" },
+    { "@type": "Organization", name: "Rocket Internet" },
+  ],
+  award: awards.map((a) => `${a.title} (${a.meta.split("·").pop()!.trim()})`),
+  knowsAbout: p.focus,
+  sameAs: [p.linkedin],
+};
+const schema = [
+  person,
+  { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "Yip Thy Diep Ta", inLanguage: "en", publisher: { "@id": `${SITE}/#person` } },
+  { "@type": "ProfilePage", "@id": `${SITE}/#profile`, url: `${SITE}/`, name: title, isPartOf: { "@id": `${SITE}/#website` }, mainEntity: { "@id": `${SITE}/#person` }, dateModified: "2026-12-11" },
+  ...writings.filter((w) => w.kind.startsWith("Book")).map((w) => ({ "@type": "Book", name: w.title, datePublished: w.year, author: { "@id": `${SITE}/#person` }, ...(w.url ? { url: w.url } : {}) })),
+];
+const ext = (url: string) => ({ href: url, rel: "noopener", target: "_blank" });
+const insead = "Battling Covid-19 brain";
+const [noteA, noteB] = p.neuroNote.split(insead);
+---
+<Base title={title} description={description} schema={schema}>
+  <Header />
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Europe · Asia · Davos</p>
+          <span class="rule" aria-hidden="true"></span>
+          <h1 id="hero-title">Yip <em>Thy Diep</em> Ta</h1>
+          <p class="role">{p.roleLine.split(" · ").map((r) => <span>{r}</span>)}</p>
+          <p class="purpose">{p.purpose}</p>
+          <p class="purpose-line">{p.purposeLine}</p>
+          <div class="actions">
+            <a class="btn btn-pink" href="https://j3d.ai/hoc/">House of Collaboration 2027</a>
+            <a class="btn btn-line" {...ext(p.calendly)}>Book a call</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <img src="/images/yip-thy-diep-ta-portrait.webp" alt="Portrait of Yip Thy Diep Ta" width="726" height="727" fetchpriority="high" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="eyebrow">01 · About</p>
+        <span class="rule" aria-hidden="true"></span>
+        <h2 class="h2" id="about-title">{p.aboutTitle[0]} <span class="accent">{p.aboutTitle[1]}</span> {p.aboutTitle[2]}</h2>
+        <div class="split">
+          <div class="prose">
+            {p.about.map((t) => <p>{t}</p>)}
+            <p class="corridor"><span>Corridor focus</span>{p.corridors}</p>
+          </div>
+          <div>
+            <p class="label">At a glance</p>
+            <ul class="creds">{p.credentials.map((c) => <li>{c}</li>)}</ul>
+          </div>
+        </div>
+        <p class="note">{noteA}<a {...ext("https://knowledge.insead.edu/leadership-organisations/battling-covid-19-brain")}>{insead}</a>{noteB}</p>
+      </div>
+    </section>
+
+    <section class="band dark" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <p class="eyebrow">02 · Now</p>
+        <span class="rule" aria-hidden="true"></span>
+        <h2 class="h2" id="work-title">What she <span class="accent">builds today.</span></h2>
+        <div class="ventures">
+          {ventures.map((v, i) => (
+            <article class="venture" aria-labelledby={`venture-${i}`}>
+              <p class="v-role">{v.role}</p>
+              <h3 id={`venture-${i}`}>{v.name} <em>{v.suffix}</em></h3>
+              <p class="v-text">{v.text}</p>
+              {v.points.length > 0 && <ul class="v-points">{v.points.map((x) => <li>{x}</li>)}</ul>}
+              {v.stats.length > 0 && <dl class="stats">{v.stats.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}</dl>}
+              {v.url && <a class="more" href={v.url}>{v.linkLabel}<span aria-hidden="true"> →</span></a>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band white" id="background" aria-labelledby="bg-title">
+      <div class="wrap">
+        <p class="eyebrow">03 · Career path</p>
+        <span class="rule" aria-hidden="true"></span>
+        <h2 class="h2" id="bg-title">Consulting, operating <span class="accent">and founding.</span></h2>
+        <div class="path">
+          <div>
+            <p class="label">Career</p>
+            <ol class="timeline">{career.map((c) => <li><strong>{c.title}</strong><span class="org">{c.org}</span><span class="detail">{c.detail}</span></li>)}</ol>
+          </div>
+          <div>
+            <p class="label">Education</p>
+            <ol class="timeline">{education.map((c) => <li><strong>{c.org}</strong><span class="org">{c.title}</span><span class="detail">{c.detail}</span></li>)}</ol>
+            <p class="label later">Training</p>
+            <ol class="timeline">{training.map((c) => <li><strong>{c.title}</strong><span class="org">{c.org}</span><span class="detail">{c.detail}</span></li>)}</ol>
+          </div>
+        </div>
+        <div class="gallery">
+          {p.gallery.map((g) => (
+            <figure>
+              <div class="frame"><img src={g.src} alt={g.alt} width="720" height="405" loading="lazy" decoding="async" style={`object-position:${g.position}`} /></div>
+              <figcaption>{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="logo-strip strip" id="partners" aria-labelledby="partners-title">
+      <div class="wrap"><p class="eyebrow" id="partners-title">Partners and clients</p><span class="rule" aria-hidden="true"></span></div>
+      <LogoMarquee logos={partners} label="Partners and clients" />
+    </section>
+
+    <section class="band white" id="writings" aria-labelledby="writings-title">
+      <div class="wrap">
+        <p class="eyebrow">04 · Writings</p>
+        <span class="rule" aria-hidden="true"></span>
+        <h2 class="h2" id="writings-title">Books, papers <span class="accent">and research.</span></h2>
+        <div class="cards">
+          {writings.map((w) => (
+            <article class={`card${w.kind.startsWith("Book") ? " book" : ""}`}>
+              <p class="meta">{w.kind}{w.year && ` · ${w.year}`}</p>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+              {w.url ? <a class="go" {...ext(w.url)}>{w.cta}<span class="sr-only"> (opens in a new tab)</span></a> : w.cta ? <a class="go" href={`mailto:${p.email}?subject=${encodeURIComponent("Access request: " + w.title)}`}>{w.cta}</a> : null}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band dark" id="media" aria-labelledby="media-title">
+      <div class="wrap">
+        <p class="eyebrow">05 · Media</p>
+        <span class="rule" aria-hidden="true"></span>
+        <h2 class="h2" id="media-title">Featured <span class="accent">in.</span></h2>
+      </div>
+      <div class="media-marquee"><LogoMarquee logos={featured} label="Featured in" speed={60} /></div>
+      <div class="wrap">
+        <dl class="big-stats">{p.mediaStats.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}</dl>
+        <div class="press-links">
+          <div>
+            <p class="label">Press</p>
+            <ul class="links">
+              {press.map((x) => <li><a {...ext(x.url)}><strong>{x.outlet}</strong><span>{x.title}</span><span class="sr-only"> (opens in a new tab)</span></a></li>)}
+            </ul>
+          </div>
+          <div>
+            <p class="label">Talks and interviews</p>
+            <ul class="links">
+              {media.map((m) => <li><a {...ext(m.url)}><strong>{m.kind}</strong><span>{m.title}</span><span class="sr-only"> (opens in a new tab)</span></a></li>)}
+            </ul>
+          </div>
+        </div>
+        <div class="stages">
+          <p class="label">Selected stages</p>
+          <ul class="inline-list">{p.stages.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <p class="press-line">Media requests: <a href="mailto:press@j3d.ai">press@j3d.ai</a></p>
+      </div>
+    </section>
+
+    <section class="band" id="awards" aria-labelledby="awards-title">
+      <div class="wrap">
+        <p class="eyebrow">06 · Awards</p>
+        <span class="rule" aria-hidden="true"></span>
+        <h2 class="h2" id="awards-title">Records <span class="accent">and recognition.</span></h2>
+        <ul class="awards">{awards.map((a) => <li><span class="meta">{a.meta}</span><h3>{a.title}</h3><p>{a.text}</p></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="band contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="eyebrow">07 · Contact</p>
+        <span class="rule" aria-hidden="true"></span>
+        <h2 class="h2" id="contact-title">Start a <span class="accent">conversation.</span></h2>
+        <div class="grid">
+          <div>
+            <a class="mail" href={`mailto:${p.email}`}>{p.email}</a>
+            <dl>
+              <div><dt>House of Collaboration</dt><dd><a href="mailto:davos@j3d.ai">davos@j3d.ai</a> · <a href="https://j3d.ai/hoc/">j3d.ai/hoc</a></dd></div>
+              <div><dt>Press</dt><dd><a href="mailto:press@j3d.ai">press@j3d.ai</a></dd></div>
+            </dl>
+            <div class="actions">
+              <a class="btn btn-solid" {...ext(p.calendly)}>Book a call</a>
+              <a class="btn btn-line" href={p.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+            </div>
+          </div>
+          <div>
+            <p class="label">Open to</p>
+            <ul class="open">{p.openTo.map((o) => <li>{o}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

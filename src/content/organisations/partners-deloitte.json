@@ -1,0 +1,7 @@
+{
+  "name": "Deloitte",
+  "list": "partners",
+  "logo": "/images/logos/deloitte-logo.webp",
+  "order": 20,
+  "public": true
+}

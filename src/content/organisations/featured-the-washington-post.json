@@ -1,0 +1,7 @@
+{
+  "name": "The Washington Post",
+  "list": "featured",
+  "logo": "/images/logos/the-washington-post-logo.webp",
+  "order": 10,
+  "public": true
+}

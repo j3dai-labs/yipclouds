@@ -1,0 +1,7 @@
+{
+  "name": "Newsweek",
+  "list": "featured",
+  "logo": "/images/logos/newsweek-logo.webp",
+  "order": 40,
+  "public": true
+}

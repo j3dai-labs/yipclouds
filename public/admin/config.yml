@@ -1,0 +1,205 @@
+# Content editor (Decap CMS) for yipclouds.com, same setup as j3d.ai.
+# Live setup: backend "github" on the private repo, login with your GitHub
+# account. Every "Publish" becomes a commit, Vercel rebuilds the site in about a
+# minute, and every change can be rolled back.
+# This review build uses the in-browser test backend: edits are not saved.
+backend:
+  name: test-repo
+
+publish_mode: editorial_workflow
+site_url: https://yipclouds.com
+display_url: https://yipclouds.com
+locale: en
+media_folder: public/images/uploads
+public_folder: /images/uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: profile
+    label: Profile
+    description: Name, role, about text, credentials, photos and contact. Shown in the hero, About and Contact sections.
+    files:
+      - name: yip
+        label: Yip Thy Diep Ta
+        file: src/content/profile/yip.json
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Other spellings, name: alternateNames, widget: list, hint: "For search engines only" }
+          - { label: Title, name: role, widget: string, hint: "Always: Co-founder and CEO, J3D.AI" }
+          - { label: Role line (hero), name: roleLine, widget: string }
+          - { label: Purpose, name: purpose, widget: string }
+          - { label: Purpose line, name: purposeLine, widget: string }
+          - { label: About headline (3 parts, middle part in colour), name: aboutTitle, widget: list }
+          - { label: About paragraphs, name: about, widget: list, field: { label: Paragraph, name: text, widget: text } }
+          - { label: At a glance, name: credentials, widget: list, hint: "Short facts. Keep McKinsey, Rocket Internet, INSEAD, DLT Talents, WEF, TEDx MIT, Guinness World Record." }
+          - { label: Focus areas, name: focus, widget: list, hint: "Used by search engines (knowsAbout)" }
+          - { label: Corridor focus, name: corridors, widget: string }
+          - { label: Neuroscience note, name: neuroNote, widget: text, hint: "Keep the words Battling Covid-19 brain: they become the link." }
+          - label: Photo row
+            name: gallery
+            widget: list
+            hint: "Three photos, shown in the same 16:9 frame"
+            fields:
+              - { label: Photo, name: src, widget: image, choose_url: false }
+              - { label: Description for screen readers, name: alt, widget: string }
+              - { label: Caption, name: caption, widget: string }
+              - { label: Focus point, name: position, widget: string, default: "50% 50%", hint: "Which part stays in the frame, e.g. 50% 30% keeps the upper middle" }
+          - { label: Selected stages, name: stages, widget: list }
+          - label: Media figures
+            name: mediaStats
+            widget: list
+            fields:
+              - { label: Figure, name: value, widget: string }
+              - { label: Label, name: label, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: LinkedIn, name: linkedin, widget: string }
+          - { label: Booking link, name: calendly, widget: string, hint: "Always https://calendly.com/j3d-ai/hoc" }
+          - { label: Open to, name: openTo, widget: list }
+
+  - name: ventures
+    label: Now (J3D.AI and HoC)
+    label_singular: Venture
+    folder: src/content/ventures
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: name
+    summary: "{{name}} {{suffix}}"
+    sortable_fields: [order]
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Name, second part (in colour), name: suffix, widget: string }
+      - { label: Role, name: role, widget: string }
+      - { label: Text, name: text, widget: text }
+      - { label: Services, name: points, widget: list, required: false }
+      - label: Figures
+        name: stats
+        widget: list
+        required: false
+        fields:
+          - { label: Figure, name: value, widget: string }
+          - { label: Label, name: label, widget: string }
+      - { label: Link, name: url, widget: string, required: false }
+      - { label: Link text, name: linkLabel, widget: string }
+      - { label: Sort order, name: order, widget: number, value_type: int }
+
+  - name: career
+    label: Career path
+    label_singular: Career step
+    folder: src/content/career
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: org
+    summary: "{{kind}}: {{title}}, {{org}}"
+    sortable_fields: [order, kind]
+    view_filters:
+      - { label: Career, field: kind, pattern: career }
+      - { label: Education, field: kind, pattern: education }
+      - { label: Training, field: kind, pattern: training }
+    fields:
+      - { label: Column, name: kind, widget: select, options: [career, education, training] }
+      - { label: Title or degree, name: title, widget: string }
+      - { label: Organisation, name: org, widget: string }
+      - { label: Detail, name: detail, widget: string }
+      - { label: Sort order, name: order, widget: number, value_type: int, hint: "Career 1-9, education 11-19, training 21-29" }
+
+  - name: writings
+    label: Writings
+    label_singular: Writing
+    folder: src/content/writings
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: title
+    summary: "{{title}} ({{year}})"
+    sortable_fields: [order, year]
+    fields:
+      - { label: Type, name: kind, widget: string, hint: "Book · Author, Whitepaper · Publisher, ..." }
+      - { label: Year, name: year, widget: string, required: false }
+      - { label: Title, name: title, widget: string }
+      - { label: Text, name: text, widget: text }
+      - { label: Link, name: url, widget: string, required: false }
+      - { label: Link text, name: cta, widget: string, required: false, hint: "Empty link with text: becomes an email access request" }
+      - { label: Sort order, name: order, widget: number, value_type: int }
+
+  - name: press
+    label: Press
+    label_singular: Article
+    folder: src/content/press
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: outlet
+    summary: "{{outlet}}: {{title}}"
+    sortable_fields: [order]
+    fields:
+      - { label: Outlet, name: outlet, widget: string }
+      - { label: Country and context, name: meta, widget: string }
+      - { label: Headline, name: title, widget: string }
+      - { label: Link, name: url, widget: string }
+      - { label: Link text, name: cta, widget: string, default: "Read article" }
+      - { label: Sort order, name: order, widget: number, value_type: int }
+
+  - name: media
+    label: Talks and interviews
+    label_singular: Talk or interview
+    folder: src/content/media
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: title
+    summary: "{{kind}}: {{title}}"
+    sortable_fields: [order]
+    fields:
+      - { label: Type, name: kind, widget: string }
+      - { label: Title, name: title, widget: string }
+      - { label: Link, name: url, widget: string }
+      - { label: Link text, name: cta, widget: string }
+      - { label: Sort order, name: order, widget: number, value_type: int }
+
+  - name: awards
+    label: Awards
+    label_singular: Award
+    folder: src/content/awards
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: title
+    summary: "{{title}} ({{meta}})"
+    sortable_fields: [order]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Text, name: text, widget: text }
+      - { label: Source and year, name: meta, widget: string, hint: "Industry · 2022" }
+      - { label: Sort order, name: order, widget: number, value_type: int }
+
+  - name: organisations
+    label: Logos
+    label_singular: Logo
+    description: The "As featured in" and "Partners and clients" logo rows. Real logo files only, never text. Only organisations that are accurate for Yip and J3D.AI.
+    folder: src/content/organisations
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: name
+    summary: "{{list}}: {{name}}"
+    sortable_fields: [order, name]
+    view_filters:
+      - { label: Featured in, field: list, pattern: featured }
+      - { label: Partners and clients, field: list, pattern: partners }
+    fields:
+      - { label: Organisation, name: name, widget: string }
+      - { label: Row, name: list, widget: select, options: [{ label: "As featured in", value: featured }, { label: "Partners and clients", value: partners }] }
+      - { label: Logo file, name: logo, widget: image, choose_url: false, hint: "WebP, PNG or SVG on white, at least 600 px wide" }
+      - { label: Sort order, name: order, widget: number, value_type: int, default: 500 }
+      - { label: Show on the website, name: public, widget: boolean, default: true }

@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+<Base title="Page not found · Yip Thy Diep Ta" description="This page does not exist." path="/404/" noindex>
+  <Header minimal />
+  <main id="main" class="band nf">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <span class="rule" aria-hidden="true"></span>
+      <h1 class="h2">This page <span class="accent">does not exist.</span></h1>
+      <p class="lede">The site now lives on a single page.</p>
+      <div class="actions"><a class="btn btn-solid" href="/">Go to yipclouds.com</a><a class="btn btn-line" href="https://j3d.ai/">Visit J3D.AI</a></div>
+    </div>
+  </main>
+  <Footer />
+</Base>

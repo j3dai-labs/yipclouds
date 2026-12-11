@@ -1,0 +1,7 @@
+{
+  "name": "Xinhua",
+  "list": "featured",
+  "logo": "/images/logos/xinhua-logo.webp",
+  "order": 20,
+  "public": true
+}

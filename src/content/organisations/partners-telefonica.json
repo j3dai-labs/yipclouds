@@ -1,0 +1,7 @@
+{
+  "name": "Telefónica",
+  "list": "partners",
+  "logo": "/images/logos/telefonica-logo.webp",
+  "order": 60,
+  "public": true
+}

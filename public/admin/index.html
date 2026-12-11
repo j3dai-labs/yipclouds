@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Content editor - yipclouds.com</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <style>
+    .demo-note { position: fixed; right: 16px; bottom: 16px; z-index: 9999; max-width: 340px; background: #2a2947; color: #fff; font: 14px/1.5 system-ui, sans-serif; padding: 14px 16px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    .demo-note strong { color: #f18bcc; }
+    .demo-note a { color: #b5ddfe; }
+    .demo-note button { float: right; background: none; border: 0; color: #fff; font-size: 18px; cursor: pointer; margin: -6px -6px 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="demo-note" id="demo-note">
+    <button type="button" aria-label="Close" onclick="this.parentNode.remove()">&times;</button>
+    <strong>Review build.</strong> This is the real editor with the site's real content. Edit, preview and press Publish to see the flow; changes are not saved here. <a href="../index.html">Back to the site</a>
+  </div>
+  <script src="repo-files.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/decap-cms@3.17.3/dist/decap-cms.js"></script>
+  <script src="previews.js"></script>
+</body>
+</html>

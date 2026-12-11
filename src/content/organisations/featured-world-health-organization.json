@@ -1,0 +1,7 @@
+{
+  "name": "World Health Organization",
+  "list": "featured",
+  "logo": "/images/logos/world-health-organization-logo.webp",
+  "order": 50,
+  "public": true
+}

@@ -1,0 +1,13 @@
+{
+  "name": "yipclouds-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check.mjs && node scripts/relativize.mjs && node scripts/cms-seed.mjs && node scripts/finalize.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  }
+}

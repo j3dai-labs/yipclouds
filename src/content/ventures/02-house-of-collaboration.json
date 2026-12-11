@@ -1,0 +1,16 @@
+{
+  "order": 2,
+  "name": "House of",
+  "suffix": "Collaboration",
+  "role": "Co-founder · Davos",
+  "url": "https://j3d.ai/hoc/",
+  "linkLabel": "Visit House of Collaboration",
+  "text": "The flagship convening during the Davos week: an invitation-only platform for AI readiness, GovTech, sovereign infrastructure and capital deployment. Next edition: Davos, 17 to 21 January 2027.",
+  "points": [],
+  "stats": [
+    { "value": "850+", "label": "Delegates, Davos 2026" },
+    { "value": "70+", "label": "Countries" },
+    { "value": "USD 3T", "label": "GDP in the room" },
+    { "value": "100M+", "label": "Media impressions" }
+  ]
+}

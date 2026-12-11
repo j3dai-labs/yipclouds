@@ -1,0 +1,41 @@
+{
+  "name": "Yip Thy Diep Ta",
+  "alternateNames": ["Yip Thy-Diep Ta", "Thy-Diep Ta", "Yip Ta"],
+  "role": "Co-founder and CEO, J3D.AI",
+  "roleLine": "Co-founder and CEO, J3D.AI · Co-founder, House of Collaboration",
+  "purpose": "Making peace more profitable than war.",
+  "purposeLine": "Strategic counsel, sovereign capital and high-level convening across Europe and Asia.",
+  "aboutTitle": ["Strategic counsel where", "capital, technology and corridors", "meet."],
+  "about": [
+    "Yip works where capital, technology and geography meet. A former McKinsey & Company consultant, Rocket Internet operator and Allianz strategist with an INSEAD MBA, she now leads J3D.AI, a deep tech advisory and convening practice across Europe and Asia, and brings expertise in neuroscientific research with EEG technology and AI.",
+    "Her vision is to make peace more profitable than war. In practice that means large-scale M&A discipline, sovereign capital advisory and frontier technology counsel for founders, corporates and governments along the Europe and Asia corridors."
+  ],
+  "credentials": [
+    "Former McKinsey & Company consultant",
+    "Former Rocket Internet operator",
+    "INSEAD MBA · President, Global Leadership Club",
+    "Founder, DLT Talents",
+    "Contributing author, WEF Crypto Sustainability Coalition",
+    "TEDx MIT speaker, Boston",
+    "Guinness World Record holder, Project 195",
+    "Author, Beautiful Brains and Mindful Poems"
+  ],
+  "focus": ["Strategic M&A", "Sovereign capital and fundraising", "AI and collective intelligence", "Neuroscience, EEG and AI", "Europe and Asia corridor strategy", "Web3 and token economy", "Cybernetic governance", "Peace economics", "Deep tech investment"],
+  "corridors": "China · Vietnam · India · DACH · New Nordics",
+  "neuroNote": "Neuroscience in practice: co-authored the INSEAD Knowledge article Battling Covid-19 brain with Professor Hilke Plassmann (2020), and runs EEG and AI sessions on attention and leadership.",
+  "gallery": [
+    { "src": "/images/yip-thy-diep-ta-eeg-neurotech-session.webp", "alt": "Yip Thy Diep Ta leading a neurotech session with EEG and AI", "caption": "Neurotech session: EEG and AI", "position": "50% 40%" },
+    { "src": "/images/yip-thy-diep-ta-happiness-at-work-summit-2019.webp", "alt": "Happiness at Work Online Summit 2019 with Thy-Diep \"Yip\" Ta, hosted by Shamash Alidina", "caption": "Happiness at Work Summit, 2019", "position": "50% 0%" }
+  ],
+  "stages": ["TEDx MIT, Boston", "Horasis, Asia and Global", "Bits & Pretzels, Munich", "SAS Institute", "Technical University of Munich", "INSEAD Tech Talk X", "Davos", "ETHDenver", "Paris Blockchain Week", "Global Social Business Summit, Berlin", "Consensus 2022", "DLD Conference, Munich", "Enlighten Summit, Geneva", "Happiness at Work Summit", "INSEAD, Neuroscience for Businesses (guest speaker)"],
+  "mediaStats": [
+    { "value": "100M+", "label": "Total media reach" },
+    { "value": "500K+", "label": "Cumulative YouTube views" },
+    { "value": "35K+", "label": "LinkedIn network" },
+    { "value": "60+", "label": "Countries, stages and press" }
+  ],
+  "email": "yip@j3d.ai",
+  "linkedin": "https://www.linkedin.com/in/beautifulbrains/",
+  "calendly": "https://calendly.com/j3d-ai/hoc",
+  "openTo": ["Technology investments", "Fundraising mandates", "Keynote and panel invitations", "Sovereign delegations", "Board and advisory seats"]
+}

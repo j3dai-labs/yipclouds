@@ -1,0 +1,54 @@
+---
+import "../styles/global.css";
+import { SITE } from "../lib";
+interface Props { title: string; description: string; path?: string; schema?: object[]; noindex?: boolean }
+const { title, description, path = "/", schema = [], noindex = false } = Astro.props;
+const canonical = new URL(path, SITE).href;
+const og = `${SITE}/og/yipclouds.jpg`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {(noindex || import.meta.env.PUBLIC_PREVIEW === "1") && <meta name="robots" content="noindex" />}
+  <meta name="author" content="Yip Thy Diep Ta" />
+  <meta name="theme-color" content="#2a2947" />
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-italic-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/roboto-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Yip Thy Diep Ta" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:secure_url" content={og} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Yip Thy Diep Ta, Co-founder and CEO of J3D.AI" />
+  <meta property="profile:first_name" content="Yip Thy Diep" />
+  <meta property="profile:last_name" content="Ta" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={og} />
+  <meta name="twitter:image:alt" content="Yip Thy Diep Ta, Co-founder and CEO of J3D.AI" />
+  {schema.length > 0 && <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": schema })} />}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <slot />
+</body>
+</html>

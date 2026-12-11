@@ -1,0 +1,7 @@
+{
+  "name": "ITU",
+  "list": "partners",
+  "logo": "/images/logos/itu-logo.webp",
+  "order": 70,
+  "public": true
+}

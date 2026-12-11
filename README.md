@@ -1,2 +1,0 @@
-# yipclouds
-Yipclouds.com

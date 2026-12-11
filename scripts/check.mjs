@@ -30,6 +30,10 @@ for (const re of [/property="og:image" content="https:\/\/yipclouds\.com\/og\/yi
   if (!re.test(home)) fail.push(`home page missing ${re}`);
 if (/Munich · Tallinn|Bases</.test(home)) fail.push("bases still shown");
 if (/tel:|\+49|\+372/.test(home)) fail.push("phone number on page");
-if (/googletagmanager|google-analytics|plausible|gtag\(/.test(home)) fail.push("analytics script found");
+// Analytics only through the consent banner: Consent Mode default "denied" comes first,
+// and Google's script is never in the page itself (it is added only after Accept).
+if (/<script[^>]+src="https:\/\/www\.googletagmanager\.com/.test(home) || /plausible/.test(home)) fail.push("analytics script loads without consent");
+const cd = home.indexOf('gtag("consent", "default"'), gt = home.indexOf("googletagmanager");
+if (cd < 0 || (gt >= 0 && gt < cd)) fail.push("Consent Mode default denied is not set before analytics");
 if (fail.length) { console.error(fail.join("\n")); process.exit(1); }
 console.log(`checks passed: ${texts.length} text files, ${vc.redirects.length} redirects`);
